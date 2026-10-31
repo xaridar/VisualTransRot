@@ -372,11 +372,12 @@ public class StartGUI extends JFrame {
                 settingPanel.setBorder(defBorder);
                 settingPanel.add(checkBox);
 
-                // Input.xyz file input
+                // Input file input
                 if (setting.getName().equals("Use Input.xyz")) {
                     JPanel newPanel = new JPanel();
                     newPanel.setLayout(new BoxLayout(newPanel, BoxLayout.X_AXIS));
                     newPanel.setOpaque(false);
+                    settingLabel.setText("Use Input File (.xyz/.xyzi)");
                     newPanel.add(settingLabel);
                     newPanel.add(checkBox);
                     newPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 5, 0));
@@ -390,7 +391,7 @@ public class StartGUI extends JFrame {
                     String inputPath = Globals.pref.get("INPUT_PATH", Globals.parentPath);
                     JFileChooser fileChooser = new JFileChooser(inputPath);
                     fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
-                    fileChooser.setFileFilter(new FileNameExtensionFilter(".xyz input files", "xyz"));
+                    fileChooser.setFileFilter(new FileNameExtensionFilter(".xyz/.xyzi input files", "xyz", "xyzi"));
                     fileChooser.setAcceptAllFileFilterUsed(false);
                     fileChooser.setDialogTitle("Choose an Input.xyz");
 
@@ -401,7 +402,7 @@ public class StartGUI extends JFrame {
                     });
                     inpDeleteIcon.setVisible(false);
                     fileButtonInp = Globals.createTextButton(
-                            "Choose Input.xyz...", false, true, Globals.bgColorDark, Globals.btnFontSmall, 5, 3, true, e -> {
+                            "Choose Input File...", false, true, Globals.bgColorDark, Globals.btnFontSmall, 5, 3, true, e -> {
                                 int out = fileChooser.showOpenDialog(StartGUI.this);
                                 Globals.pref.put("INPUT_PATH", fileChooser.getCurrentDirectory().getAbsolutePath());
                                 fileChooser.setCurrentDirectory(fileChooser.getCurrentDirectory());
@@ -576,7 +577,7 @@ public class StartGUI extends JFrame {
 
                 if ((boolean) settings.get("Use Input.xyz")) {
                     if (inputFile.length() == 0) {
-                        showError("Please select an Input.xyz file or deselect 'Use Input.xyz'", "Missing Input File");
+                        showError("Please select an Input file (.xyz/.xyzi) or deselect 'Use Input File'", "Missing Input File");
                         return;
                     }
                     arguments.add("-i");
