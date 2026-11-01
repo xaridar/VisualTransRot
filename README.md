@@ -12,7 +12,7 @@ It interfaces directly with a packaged version of TransRot, which is internally 
 VTR supports execution on all three major operating systems (Windows, macOS, Linux) and TransRot has been tested on:
 - *Windows*: `Windows 10`, `Windows 11`
 - *MacOS*: `El Catalina`, `Monterey`, `Ventura`, `Sequoia`, `Tahoe`
-- *Linux*: `Ubuntu`
+- *Linux*: `Ubuntu`, `Fedora`
 
 ### Prerequisites
 Visual TransRot requires an installed Java Development Kit (JDK) of version 11.0 or newer. The most up-to-date JDK can be found at https://www.oracle.com/java/technologies/downloads.
@@ -67,9 +67,9 @@ Beyond allowing basic editing of configuration variables, the config interface s
   - When `Static Temperature` is *false*, `Write Energies When Static Temperature` is disabled.
   - When either `Static Temperature` or `Write Configurational Heat Capacities` is *false*, `Number of Equilibration Configurations` is disabled.
 
-- **Use Input.xyz** - The `Use Input.xyz` variable provides a more complex functionality than other boolean variables.
-  - When `Use Input.xyz` is selected, a 'Choose Input.xyz' button is enabled. Clicking this allows selection of a file to be used as Input.xyz in runs of TransRot. Selected files must be of the proper format, described in [TransRot's README.md](https://github.com/steventopper/TransRot/tree/main#use-input).
-  - When `Use Input.xyz` is selected, [Molecule Counts](#molecule-counts) are removed from the interface.
+- **Use Input File** - The `Use Input.xyz` variable provides a more complex functionality than other boolean variables.
+  - When `Use Input File` is selected, a 'Choose Input. Fie' button is enabled. Clicking this allows selection of a file to be used as an Input File (either .xyz or .xyzi) in runs of TransRot. Selected files must be of the proper format, described in [TransRot's README.md](https://github.com/steventopper/TransRot/tree/main#use-input).
+  - When `Use Input File` is selected, [Molecule Counts](#molecule-counts) are removed from the interface.
 
 - **Choose All Interaction Parameters** - The `Choose All Interaction Parameters` works  the same way.
   - The associated button allows use of an interaction parameter file, with the format specified in [TransRot's README.md](https://github.com/steventopper/TransRot/tree/main#use-params).
@@ -77,7 +77,7 @@ Beyond allowing basic editing of configuration variables, the config interface s
 ### Molecule Counts
 ![](images/counts.png)
 
-When no `.xyz` file is being used, the Molecule Counts section of VTR's interface is shown. This section allows the user to select the types and counts of molecules to simulate in a run of TransRot.
+When no input file is being used, the Molecule Counts section of VTR's interface is shown. This section allows the user to select the types and counts of molecules to simulate in a run of TransRot.
 Limitations in the interface only allow molecules defined in the [Database Editor](#database-editor) to be used, and do not allow any molecule type to be used more than once for consistency.
 
 ### Settings Menu
@@ -226,6 +226,7 @@ The `Process Info` tab includes more detailed information about a process, inclu
 - **Output Directory** - A link to the output directory of the specific process. Clicking this link opens said directory in the OS-native file viewer.
 - **Molecules Simulated** - Contains the [Molecule Counts](#molecule-counts) used for this process's TransRot calculation.
 - **Load config with values** - Selecting this automatically loads the process's entire configuration directly into VTR's main interface for use in new runs.
+- **Use Minimum Energy as Input** - Selects this will enable the 'Use Input File' variable in VTR and populate the input automatically with the minimum-energy output file (the last .xyzi file numerically).
 
 #### `Config`
 ![](images/process_config.png)
@@ -248,7 +249,7 @@ The `Error Log` tab displays a live feed of the calculation's error log. This ta
 The `Output` tab is shown when a process is completed. It displays an alphabetical list of all files output by TransRot, which are automatically created in the process's **Output Directory**.
 
 All displayed file names are links, and clicking on these will open the file in the host OS, using whatever program is associated with the filetype.
-All intermediate and final output `.xyz` files are accompanied by a 'Use as Input.xyz' button. Clicking this will enable the 'Use Input.xyz' variable in VTR, and populate the input automatically with the associated file.
+All output `.xyzi` files are accompanied by a 'Use as Input' button. Clicking this will enable the 'Use Input File' variable in VTR, and populate the input automatically with the associated file.
 
 ## Licensing Information
 
