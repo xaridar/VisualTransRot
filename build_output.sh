@@ -16,7 +16,10 @@ cp src/*.otf bin/vtr
 cp saved_dbase.txt bin
 cp saved_config.txt bin
 cp TransRot.jar bin
-cp README.md bin
+
+mkdir -p bin/docs
+cp README.md bin/docs
+cp -r images bin/docs
 
 # Compile source
 cd src
@@ -32,6 +35,6 @@ jar cfe wrapper.jar Wrapper -C wrapper/ .
 chmod u+x vtr.jar
 chmod u+x TransRot.jar
 
-zip vtr${SUFFIX}-win.zip README.md saved_config.txt saved_dbase.txt TransRot.jar vtr.jar wrapper.jar
-zip vtr${SUFFIX}-mac.zip README.md saved_config.txt saved_dbase.txt TransRot.jar vtr.jar
-zip vtr${SUFFIX}-linux.zip README.md saved_config.txt saved_dbase.txt TransRot.jar vtr.jar
+zip vtr${SUFFIX}-win.zip docs/README.md docs/images/* saved_config.txt saved_dbase.txt TransRot.jar vtr.jar wrapper.jar
+zip vtr${SUFFIX}-mac.zip docs/README.md docs/images/* saved_config.txt saved_dbase.txt TransRot.jar vtr.jar
+zip vtr${SUFFIX}-linux.zip docs/README.md docs/images/* saved_config.txt saved_dbase.txt TransRot.jar vtr.jar
