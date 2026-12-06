@@ -244,6 +244,8 @@ public class ProcessSubframe extends JFrame {
                 File[] files = ps.getOutputDir().listFiles();
                 if (files == null || files.length == 0) return;
 
+                File minXYZIFile = null;
+
                 Arrays.sort(files);
                 for (File file : files) {
                     JPanel filePanel = new JPanel(new BorderLayout());
@@ -260,8 +262,9 @@ public class ProcessSubframe extends JFrame {
                     });
                     filePanel.add(btn, BorderLayout.WEST);
 
-                    if (file.getName().endsWith(".xyz") && !file.getName().endsWith("Movie.xyz")) {
-                        JButton popBtn = Globals.createButton("Use as Input.xyz", Globals.menuBgColorLight, null, null, null, Globals.btnFontSmaller, 25, 10, 4, e -> {
+                    if (file.getName().endsWith(".xyzi")) {
+                        minXYZIFile = file;
+                        JButton popBtn = Globals.createButton("Use as Input", Globals.menuBgColorLight, null, null, null, Globals.btnFontSmaller, 25, 10, 4, e -> {
                             try {
                                 StartGUI.getInstance().createInput(file);
                             } catch (IOException ioException) {
@@ -280,6 +283,25 @@ public class ProcessSubframe extends JFrame {
                     sep.setForeground(Globals.textColor);
                     outpPanel.add(sep);
                 }
+
+                // Populate Minimum Energy
+                if (minXYZIFile != null) {
+                    JPanel loadMinPanel = new JPanel();
+                    loadMinPanel.setLayout(new BoxLayout(loadMinPanel, BoxLayout.Y_AXIS));
+                    loadMinPanel.setOpaque(false);
+                    File finalMinXYZIFile = minXYZIFile;
+                    JButton loadMinLink = Globals.createLinkButton("Use Minimum Energy as Input", Globals.settingsFontNoBold, 3, 2, true, e -> {
+                        try {
+                            StartGUI.getInstance().createInput(finalMinXYZIFile);
+                        } catch (IOException ioException) {
+                            ioException.printStackTrace();
+                        }
+                    });
+                    loadMinLink.setAlignmentX(Component.LEFT_ALIGNMENT);
+                    loadMinPanel.add(loadMinLink);
+                    loadMinPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, loadMinPanel.getPreferredSize().height));
+                    infoPanel.add(loadMinPanel);
+                }
             } else {
                 JLabel notFoundLabel = new JLabel("No Output Directory Found");
                 notFoundLabel.setForeground(Globals.textColor);
@@ -287,6 +309,7 @@ public class ProcessSubframe extends JFrame {
                 outpPanel.add(notFoundLabel);
             }
             tabbedPane.addTab("Output", outpSP);
+
         });
 
         tabbedPane.setBackground(Globals.menuBgColor);
